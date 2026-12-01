@@ -21,6 +21,7 @@ const titoli = {
   medicina: 'Medicina del lavoro',
   certificazioni: 'Certificazioni',
   contatti: 'Contatti',
+  'formazione/blsd': 'Corso BLSD',
   'sicurezza/rspp-esterno': 'RSPP esterno',
   'sicurezza/dvr': 'DVR, valutazione dei rischi',
   'sicurezza/duvri': 'DUVRI',
