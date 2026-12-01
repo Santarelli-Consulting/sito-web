@@ -5,7 +5,7 @@
   "main": "deck-stage.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "deploy": "node scripts/deploy.js"
+    "deploy": "node scripts/genera-pagine.js && node scripts/deploy.js"
   },
   "repository": {
     "type": "git",
