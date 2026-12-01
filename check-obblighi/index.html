@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Scopri in un minuto quali obblighi di sicurezza ha la tua attività, entro quando e cosa ti manca. Santarelli Consulting, Milano e Lombardia.">
+<title>Check Obblighi Sicurezza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: una colonna stretta, form in alto, risultati sotto che si aggiornano subito. */
+  :root {
+    --bg: #f5f7f6;
+    --surface: #ffffff;
+    --fg: #14211c;
+    --muted: #55645d;
+    --line: #d6dedb;
+    --accent: #0a6b47;
+    --accent-ink: #ffffff;
+    --late: #b3261e;
+    --late-bg: #fbe9e7;
+    --todo: #8a5a00;
+    --todo-bg: #fdf1d6;
+    --ok: #0a6b47;
+    --ok-bg: #e1f2ea;
+    --info: #3d5a73;
+    --info-bg: #e6eef4;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1713;
+      --surface: #17211c;
+      --fg: #e7efeb;
+      --muted: #9fb0a8;
+      --line: #2a3832;
+      --accent: #4fc08d;
+      --accent-ink: #0b1a13;
+      --late: #ff9b92;
+      --late-bg: #3a1f1c;
+      --todo: #f2c15a;
+      --todo-bg: #3a2e12;
+      --ok: #6fd6a4;
+      --ok-bg: #15301f;
+      --info: #9cc0dc;
+      --info-bg: #1b2a36;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1713;
+    --surface: #17211c;
+    --fg: #e7efeb;
+    --muted: #9fb0a8;
+    --line: #2a3832;
+    --accent: #4fc08d;
+    --accent-ink: #0b1a13;
+    --late: #ff9b92;
+    --late-bg: #3a1f1c;
+    --todo: #f2c15a;
+    --todo-bg: #3a2e12;
+    --ok: #6fd6a4;
+    --ok-bg: #15301f;
+    --info: #9cc0dc;
+    --info-bg: #1b2a36;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 48px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.15; margin: 0 0 8px; font-weight: 600; text-wrap: balance; }
+  h2 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+  p { margin: 0; }
+  .lead { color: var(--muted); max-width: 60ch; }
+  .kicker { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  label, .legend { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+  select {
+    font: inherit; color: var(--fg); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; width: 100%;
+  }
+  select:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; }
+  .check { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--fg); font-weight: 400; }
+  .check input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+
+  .summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .count { font-size: 2.4rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .count-label { color: var(--muted); }
+  .late-note { color: var(--late); font-weight: 500; }
+
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .item:first-child { border-top: 0; padding-top: 0; }
+  .item h3 { font-size: 1rem; font-weight: 600; margin: 0; min-width: 0; }
+  .item .body { grid-column: 1 / -1; color: var(--muted); font-size: 0.93rem; display: flex; flex-direction: column; gap: 6px; }
+  .when { color: var(--fg); }
+  .ref { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
+  .pill { font-size: 0.76rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; align-self: start; }
+  .pill.late { background: var(--late-bg); color: var(--late); }
+  .pill.todo { background: var(--todo-bg); color: var(--todo); }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.info { background: var(--info-bg); color: var(--info); }
+
+  .cta { border-color: var(--accent); }
+  .cta p { max-width: 60ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  button.primary {
+    font: inherit; font-weight: 600; background: var(--accent); color: var(--accent-ink);
+    border: 0; border-radius: 6px; padding: 11px 18px; cursor: pointer;
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  .addr { font-family: var(--font-mono); font-size: 0.92rem; user-select: all; word-break: break-all; }
+  .status { font-size: 0.88rem; color: var(--muted); min-height: 1.3em; }
+  textarea.fallback { width: 100%; min-height: 140px; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+  .fine { font-size: 0.82rem; color: var(--muted); max-width: 64ch; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<style>html{color-scheme:light dark}body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Santarelli Consulting · Cassina de' Pecchi (MI)</div>
+    <h1>Che obblighi di sicurezza ha la tua attività?</h1>
+    <p class="lead">Rispondi a cinque domande. Vedi subito cosa serve, entro quando e cosa ti manca. Gratis, senza registrazione.</p>
+  </header>
+
+  <section class="panel" aria-label="Domande">
+    <div class="grid">
+      <div class="field">
+        <label for="tipo">Che attività è?</label>
+        <select id="tipo">
+          <option value="bar">Bar, ristorante, take-away</option>
+          <option value="negozio">Negozio</option>
+          <option value="ufficio">Ufficio o studio professionale</option>
+          <option value="palestra">Palestra o centro sportivo</option>
+          <option value="ambulatorio">Ambulatorio o studio sanitario</option>
+          <option value="officina">Officina, artigiano, laboratorio</option>
+          <option value="altro">Altro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="lav">Quante persone lavorano con te?</label>
+        <select id="lav">
+          <option value="0">Nessuna, lavoro da solo</option>
+          <option value="2" selected>1 o 2</option>
+          <option value="5">Da 3 a 9</option>
+          <option value="20">Da 10 a 49</option>
+          <option value="60">50 o più</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="avvio">A che punto è l'attività?</label>
+        <select id="avvio">
+          <option value="prima" selected>Devo ancora aprire</option>
+          <option value="recente">Aperta da meno di 90 giorni</option>
+          <option value="oltre">Aperta da più di 90 giorni</option>
+        </select>
+      </div>
+    </div>
+    <fieldset>
+      <span class="legend">Ricevi clienti o pubblico nei locali?</span>
+      <label class="check"><input type="checkbox" id="pubblico" checked> Sì, il pubblico entra nei locali</label>
+    </fieldset>
+    <fieldset>
+      <span class="legend">Cosa hai già in regola? Spunta quello che hai.</span>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-gia="dvr"> Documento di valutazione dei rischi</label>
+        <label class="check"><input type="checkbox" data-gia="formazione"> Formazione dei lavoratori</label>
+        <label class="check"><input type="checkbox" data-gia="soccorso"> Addetti al primo soccorso</label>
+        <label class="check"><input type="checkbox" data-gia="antincendio"> Addetti antincendio</label>
+        <label class="check"><input type="checkbox" data-gia="emergenza"> Piano e planimetria di emergenza</label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="panel" aria-live="polite" aria-label="Risultato">
+    <div class="summary">
+      <span class="count" id="count">0</span>
+      <span class="count-label" id="countLabel"></span>
+      <span class="late-note" id="lateNote"></span>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section class="panel cta" aria-label="Contatto">
+    <h2>Vuoi che li chiuda io?</h2>
+    <p>Mi occupo di formazione dei lavoratori, valutazione dei rischi, antincendio, primo soccorso, BLSD e planimetrie di emergenza. Posso gestirli in un unico pacchetto per le nuove attività.</p>
+    <p>Copia il riepilogo e mandalo a questo indirizzo. Ti rispondo con una verifica di venti minuti e una lista scritta di cosa manca.</p>
+    <div class="actions">
+      <button class="primary" id="copia" type="button">Copia il riepilogo</button>
+      <span class="addr" id="addr"></span>
+    </div>
+    <div class="status" id="status"></div>
+    <textarea class="fallback" id="fallback" hidden readonly aria-label="Riepilogo da copiare"></textarea>
+  </section>
+
+  <p class="fine">Indicazioni generali basate sul D.Lgs. 81/2008 e sui decreti collegati. Gli obblighi esatti dipendono dal codice ATECO, dai locali e dal numero di persone presenti, quindi non sostituiscono una valutazione fatta sul posto. Per le attività alimentari restano a parte HACCP e formazione degli alimentaristi.</p>
+</div>
+
+<script>
+  var CONTATTO_EMAIL = "consulting.santarelli@gmail.com";
+
+  var TIPI = {
+    bar:         { nome: "Bar, ristorante, take-away", spec: "8 ore (rischio medio)", inc: "4 o 8 ore, in base a cucina e locali" },
+    negozio:     { nome: "Negozio", spec: "4 ore (rischio basso)", inc: "4 ore di norma" },
+    ufficio:     { nome: "Ufficio o studio professionale", spec: "4 ore (rischio basso)", inc: "4 ore di norma" },
+    palestra:    { nome: "Palestra o centro sportivo", spec: "da 4 a 8 ore, secondo il codice ATECO", inc: "4 o 8 ore, in base a locali e affollamento" },
+    ambulatorio: { nome: "Ambulatorio o studio sanitario", spec: "8 ore (rischio medio)", inc: "4 o 8 ore, in base ai locali" },
+    officina:    { nome: "Officina, artigiano, laboratorio", spec: "8 o 12 ore (rischio medio o alto)", inc: "8 ore o più, in base ai materiali presenti" },
+    altro:       { nome: "Altra attività", spec: "4, 8 o 12 ore in base al codice ATECO", inc: "4, 8 o 16 ore in base al rischio" }
+  };
+  var LAV_LABEL = { "0": "lavora da solo", "2": "1 o 2 persone", "5": "da 3 a 9 persone", "20": "da 10 a 49 persone", "60": "50 o più persone" };
+  var AVVIO_LABEL = { prima: "deve ancora aprire", recente: "aperta da meno di 90 giorni", oltre: "aperta da più di 90 giorni" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var ultimoRiepilogo = "";
+
+  function leggi() {
+    var gia = {};
+    document.querySelectorAll("[data-gia]").forEach(function (el) { gia[el.getAttribute("data-gia")] = el.checked; });
+    return {
+      tipo: $("tipo").value,
+      lav: parseInt($("lav").value, 10),
+      avvio: $("avvio").value,
+      pubblico: $("pubblico").checked,
+      gia: gia
+    };
+  }
+
+  function costruisci(s) {
+    var t = TIPI[s.tipo];
+    var items = [];
+    function voce(chiave, titolo, quando, dettaglio, rif, extra) {
+      var stato = s.gia[chiave] ? "ok" : "todo";
+      if (!s.gia[chiave] && extra && extra.ritardo) stato = "late";
+      items.push({ titolo: titolo, quando: quando, dettaglio: dettaglio, rif: rif, stato: stato, chiave: chiave });
+    }
+    function nota(titolo, stato, quando, dettaglio, rif) {
+      items.push({ titolo: titolo, quando: quando, dettaglio: dettaglio, rif: rif, stato: stato });
+    }
+
+    if (s.lav === 0) {
+      nota("Lavori da solo", "info",
+        "Il documento di valutazione e la formazione dei lavoratori scattano quando c'è almeno una persona che lavora per te.",
+        "Restano gli obblighi del lavoratore autonomo: attrezzature a norma, dispositivi di protezione e, dove serve, formazione sui rischi della tua attività. Se assumi o prendi un collaboratore, la lista cambia.",
+        "D.Lgs. 81/2008 art. 21");
+      if (s.pubblico) {
+        nota("Locali aperti al pubblico", "info",
+          "Estintori, uscite e segnaletica vanno comunque tenuti in ordine.",
+          "Alcune attività sono soggette a controlli dei Vigili del Fuoco anche senza dipendenti. Va verificato sul tuo caso.",
+          "D.M. 2/9/2021");
+      }
+    } else {
+      var ritardo = s.avvio === "oltre";
+      var quandoDvr = s.avvio === "prima"
+        ? "Prima di aprire fai la valutazione. Il documento va chiuso entro 90 giorni dall'inizio dell'attività."
+        : s.avvio === "recente"
+          ? "Entro 90 giorni dall'inizio dell'attività. Controlla la data di apertura."
+          : "Il termine dei 90 giorni è passato: se manca, va fatto subito.";
+      voce("dvr", "Documento di valutazione dei rischi (DVR)", quandoDvr,
+        "Descrive i rischi della tua attività e le misure per ridurli. Si aggiorna quando cambiano locali, lavorazioni o persone.",
+        "D.Lgs. 81/2008 artt. 17, 28, 29", { ritardo: ritardo });
+
+      voce("formazione", "Formazione dei lavoratori", "Per ogni persona, all'assunzione e prima che inizi le mansioni.",
+        "4 ore di formazione generale più la parte specifica: " + t.spec + ". Si aggiorna con 6 ore ogni 5 anni.",
+        "D.Lgs. 81/2008 art. 37", { ritardo: ritardo });
+
+      if (s.lav >= 5) {
+        voce("preposto", "Formazione del preposto", "Per chi coordina o controlla il lavoro di altre persone.",
+          "Formazione dedicata con aggiornamento periodico, almeno ogni due anni.",
+          "D.Lgs. 81/2008 art. 19, art. 37");
+      }
+
+      nota("Responsabile del servizio di prevenzione (RSPP)", "todo",
+        "Va individuato subito.",
+        "Puoi ricoprire il ruolo tu come datore di lavoro, con un corso di 16 ore per il rischio basso, 32 per il medio e 48 per l'alto, oppure affidare l'incarico a un professionista esterno.",
+        "D.Lgs. 81/2008 artt. 31, 34");
+
+      nota("Rappresentante dei lavoratori per la sicurezza (RLS)", "todo",
+        "Va eletto dai lavoratori oppure si fa riferimento a quello territoriale.",
+        "Ha una formazione specifica di 32 ore e un aggiornamento annuale.",
+        "D.Lgs. 81/2008 artt. 47, 37");
+
+      var gruppo = s.lav <= 2 ? "gruppo C: pacchetto di medicazione, addetti formati per 12 ore" : "gruppo B: cassetta di primo soccorso, addetti formati per 12 ore";
+      voce("soccorso", "Addetti al primo soccorso", "Da designare prima di iniziare l'attività.",
+        "Per la tua dimensione di norma si ricade nel " + gruppo + ". Il richiamo pratico è ogni 3 anni. Il gruppo esatto dipende dal rischio dell'attività.",
+        "D.M. 388/2003", { ritardo: ritardo });
+
+      voce("antincendio", "Valutazione del rischio incendio e addetti antincendio", "Da fare prima di aprire e da aggiornare quando cambiano i locali.",
+        "Formazione degli addetti: " + t.inc + ". Aggiornamento ogni 5 anni. Alcune attività richiedono anche la pratica dei Vigili del Fuoco, da verificare.",
+        "D.M. 3/9/2021, D.M. 2/9/2021", { ritardo: ritardo });
+
+      var obbligoPiano = s.lav >= 20;
+      voce("emergenza", "Piano di emergenza e planimetrie con vie di esodo",
+        obbligoPiano ? "Obbligatorio per il tuo numero di persone." : "Sotto le 10 persone bastano istruzioni di emergenza, ma la planimetria è spesso richiesta nelle verifiche" + (s.pubblico ? ", soprattutto con il pubblico nei locali." : "."),
+        "Mostra uscite, percorsi, estintori e punto di raccolta. Si espone nei locali e si aggiorna se cambiano gli spazi.",
+        "D.M. 2/9/2021", { ritardo: false });
+
+      if (s.tipo === "officina") {
+        nota("Sorveglianza sanitaria", "todo",
+          "Prima di adibire le persone alle mansioni a rischio.",
+          "Se ci sono rischi come rumore, polveri, sostanze o movimentazione carichi serve il medico competente.",
+          "D.Lgs. 81/2008 artt. 18, 41");
+      } else if (s.tipo === "ambulatorio") {
+        nota("Sorveglianza sanitaria", "todo",
+          "Prima di adibire le persone alle mansioni a rischio.",
+          "Per rischio biologico e, se ci sono, radiazioni, serve il medico competente.",
+          "D.Lgs. 81/2008 artt. 18, 41");
+      } else if (s.tipo === "ufficio") {
+        nota("Videoterminali", "info",
+          "Si applica se qualcuno usa il computer per più di 20 ore a settimana.",
+          "In quel caso serve la sorveglianza sanitaria e il medico competente.",
+          "D.Lgs. 81/2008 art. 173 e seguenti");
+      }
+    }
+
+    if (s.tipo === "palestra") {
+      nota("Defibrillatore e personale BLSD", "todo",
+        "Per società e associazioni sportive la dotazione di defibrillatore è prevista dalla normativa.",
+        "Serve il DAE in sede e persone formate al suo uso, con corso BLSD e ripetizione periodica. Va verificata la tua forma giuridica.",
+        "D.M. 24/4/2013, D.M. 26/6/2017");
+    }
+    return items;
+  }
+
+  function disegna() {
+    var s = leggi();
+    var items = costruisci(s);
+    var daFare = items.filter(function (i) { return i.stato === "todo" || i.stato === "late"; }).length;
+    var inRitardo = items.filter(function (i) { return i.stato === "late"; }).length;
+
+    $("count").textContent = daFare;
+    $("countLabel").textContent = daFare === 1 ? "adempimento da sistemare" : "adempimenti da sistemare";
+    $("lateNote").textContent = inRitardo ? ("di cui " + inRitardo + " in ritardo") : "";
+
+    var etichette = { late: "In ritardo", todo: "Da fare", ok: "A posto", info: "Da sapere" };
+    var ul = $("list");
+    ul.textContent = "";
+    items.forEach(function (i) {
+      var li = document.createElement("li");
+      li.className = "item";
+      var h = document.createElement("h3");
+      h.textContent = i.titolo;
+      var p = document.createElement("span");
+      p.className = "pill " + i.stato;
+      p.textContent = etichette[i.stato];
+      var b = document.createElement("div");
+      b.className = "body";
+      var w = document.createElement("span");
+      w.className = "when";
+      w.textContent = i.quando;
+      var d = document.createElement("span");
+      d.textContent = i.dettaglio;
+      var r = document.createElement("span");
+      r.className = "ref";
+      r.textContent = i.rif;
+      b.appendChild(w); b.appendChild(d); b.appendChild(r);
+      li.appendChild(h); li.appendChild(p); li.appendChild(b);
+      ul.appendChild(li);
+    });
+
+    var righe = [];
+    righe.push("Buongiorno, ho usato il check obblighi di sicurezza.");
+    righe.push("");
+    righe.push("Attività: " + TIPI[s.tipo].nome);
+    righe.push("Persone: " + LAV_LABEL[String(s.lav)]);
+    righe.push("Stato: " + AVVIO_LABEL[s.avvio]);
+    righe.push("Pubblico nei locali: " + (s.pubblico ? "sì" : "no"));
+    righe.push("");
+    righe.push("Da sistemare:");
+    items.filter(function (i) { return i.stato === "todo" || i.stato === "late"; }).forEach(function (i) {
+      righe.push("- " + i.titolo + (i.stato === "late" ? " (in ritardo)" : ""));
+    });
+    righe.push("");
+    righe.push("Vorrei la verifica gratuita di venti minuti. Mi contatti a questo recapito:");
+    righe.push("Nome e telefono: ");
+    ultimoRiepilogo = righe.join("\n");
+  }
+
+  function copia() {
+    var stato = $("status");
+    var fb = $("fallback");
+    function fallback() {
+      fb.hidden = false;
+      fb.value = ultimoRiepilogo;
+      fb.focus();
+      fb.select();
+      stato.textContent = "Selezionato: copialo e incollalo nella mail.";
+    }
+    try {
+      navigator.clipboard.writeText(ultimoRiepilogo).then(function () {
+        fb.hidden = true;
+        stato.textContent = "Riepilogo copiato. Incollalo in una mail all'indirizzo qui sopra.";
+      }, fallback);
+    } catch (e) { fallback(); }
+  }
+
+  $("addr").textContent = CONTATTO_EMAIL;
+  $("copia").addEventListener("click", copia);
+  ["tipo", "lav", "avvio", "pubblico"].forEach(function (id) { $(id).addEventListener("change", disegna); });
+  document.querySelectorAll("[data-gia]").forEach(function (el) { el.addEventListener("change", disegna); });
+  disegna();
+</script>
+
+</body>
+</html>
