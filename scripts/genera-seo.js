@@ -9,8 +9,8 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 
 const ld = [
   {
-    '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://www.santarelliconsulting.it/#studio',
-    name: 'Santarelli Consulting', url: 'https://www.santarelliconsulting.it/',
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://consultingsantarelli.it/#studio',
+    name: 'Santarelli Consulting', url: 'https://consultingsantarelli.it/',
     description: 'Sicurezza sul lavoro, formazione dei lavoratori, BLSD, primo soccorso, DVR, antincendio, planimetrie di emergenza e RSPP esterno per aziende e attività.',
     founder: { '@type': 'Person', name: 'Sara Santarelli', jobTitle: 'RSPP e formatrice sulla sicurezza' },
     address: { '@type': 'PostalAddress', addressLocality: 'Cassina de’ Pecchi', addressRegion: 'MI', addressCountry: 'IT' },
