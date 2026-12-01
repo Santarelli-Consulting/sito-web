@@ -53,11 +53,6 @@ const HOME = {
     'Addetta e formatrice antincendio rischio elevato', 'BLSD e primo soccorso',
     'Esperienza in logistica, industria, cantieri e ristorazione', 'Eventi e Protezione Civile',
   ],
-  testimonials: [
-    { q: 'Finalmente documenti che descrivono davvero come lavoriamo, non un modello copiato. Il sopralluogo ha fatto emergere cose che non avevamo considerato.', a: 'Responsabile stabilimento · Azienda metalmeccanica', place: 'Provincia di Bergamo' },
-    { q: 'Un solo riferimento per RSPP, formazione e medicina del lavoro. Le scadenze non ci sfuggono più e durante l’ispezione eravamo tranquilli.', a: 'Titolare · Impresa di logistica', place: 'Milano' },
-    { q: 'Corsi pratici e concreti, tenuti da chi conosce il cantiere. Gli operai li hanno seguiti volentieri.', a: 'Direttore tecnico · Impresa edile', place: 'Lazio' },
-  ],
 };
 
 // ── ANTINCENDIO (pagina dedicata, top-level) ────────────
@@ -330,6 +325,29 @@ const FAQ_GENERAL = [
   { q: 'Come funzionano i costi?', a: 'Per i servizi continuativi lavoriamo con un canone chiaro; per gli interventi puntuali forniamo un preventivo dettagliato dopo il sopralluogo. Nessun costo nascosto.' },
 ];
 
+// ── SERVIZI IN HOME (sezioni della home, nessuna pagina in più) ──
+// prezzo: null = "su preventivo". Le cifre indicative le decide Sara:
+// quando le conferma si scrive qui, ad esempio prezzo: 'da 90 € a persona'.
+const SERVIZI_HOME = [
+  { id: 'rspp', titolo: 'RSPP esterno', per: 'Imprese che non hanno un responsabile interno', cosa: 'Il responsabile del servizio di prevenzione e protezione affidato a un professionista esterno: sopralluoghi, scadenze e supporto nei controlli.', prezzo: null, formula: 'canone annuo', target: 'sicurezza/rspp-esterno' },
+  { id: 'dvr', titolo: 'DVR – Valutazione dei rischi', per: 'Nuove attività e imprese da aggiornare', cosa: 'Il documento di valutazione dei rischi costruito sulla tua attività reale, non su un modello standard.', prezzo: null, formula: 'una tantum', target: 'sicurezza/dvr' },
+  { id: 'formazione', titolo: 'Formazione dei lavoratori', per: 'Chi assume o deve aggiornare il personale', cosa: 'Corsi sulla sicurezza per lavoratori, preposti e dirigenti, con esempi concreti e parte pratica quando prevista.', prezzo: null, formula: 'a persona', target: 'formazione' },
+  { id: 'primo-soccorso', titolo: 'Primo soccorso', per: 'Aziende e attività con addetti da formare', cosa: 'Formazione degli addetti al primo soccorso, con prove pratiche.', prezzo: null, formula: 'a persona', target: 'formazione' },
+  { id: 'blsd', titolo: 'BLSD e defibrillatore', per: 'Società sportive, palestre, aziende, enti', cosa: 'Corso di rianimazione e uso del defibrillatore semiautomatico, teorico e pratico.', prezzo: null, formula: 'a persona', target: 'formazione/blsd' },
+  { id: 'antincendio', titolo: 'Rischio incendio e addetti antincendio', per: 'Uffici, negozi, attività aperte al pubblico, cantieri', cosa: 'Valutazione del rischio incendio, misure di prevenzione e formazione degli addetti.', prezzo: null, formula: 'secondo la struttura', target: 'antincendio' },
+  { id: 'planimetrie', titolo: 'Planimetrie e piano di emergenza', per: 'Sedi, negozi, studi, locali con pubblico', cosa: 'Planimetrie di emergenza con vie di esodo e punti di raccolta, e piano di emergenza.', prezzo: null, formula: 'secondo la sede', target: 'sicurezza/piani-emergenza' },
+];
+
+// Domande che le persone (e le AI) fanno davvero. Nessuna cifra: i prezzi li decide Sara.
+const FAQ_SERVIZI = [
+  { q: 'Cosa deve fare una nuova attività per la sicurezza sul lavoro?', a: 'Chi ha dipendenti deve valutare i rischi (DVR), formare i lavoratori, designare e formare gli addetti a primo soccorso e antincendio e, se serve, nominare il medico competente. Con il check obblighi gratuito vedi in due minuti cosa riguarda la tua attività.' },
+  { q: 'Quanto costa un corso BLSD?', a: 'Dipende dal numero di partecipanti e dal luogo del corso. Il prezzo è indicativo e si conferma con un preventivo gratuito dopo una telefonata.' },
+  { q: 'Chi deve avere un defibrillatore?', a: 'Le società sportive hanno obblighi specifici sul defibrillatore e sulle persone formate a usarlo. Per aziende e altre attività dipende dal tipo di struttura: lo verifichiamo insieme, senza impegno.' },
+  { q: 'Fate formazione sia in azienda sia in aula?', a: 'Sì, dove serve: nella tua sede o in aula, secondo il numero di persone e il tipo di corso.' },
+  { q: 'Che differenza c’è tra RSPP e DVR?', a: 'Il DVR è il documento che valuta i rischi dell’attività. L’RSPP è la persona che coordina il servizio di prevenzione e protezione e segue l’azienda nel tempo.' },
+  { q: 'Posso chiedere un preventivo senza impegno?', a: 'Sì. Scrivi a consulting.santarelli@gmail.com o chiama il 388 126 0689: ti rispondiamo con un prezzo indicativo e il tempo necessario.' },
+];
+
 // ── Checklist gratuita (lead magnet) ────────────────────
 const CHECKLIST = [
   'Hai nominato un RSPP, interno o esterno, con incarico formalizzato?',
@@ -373,4 +391,4 @@ const STRESS_TEST = [
   { q: 'Esiste un canale strutturato per parlare di queste difficoltà?', area: 'Gestione strutturata', invert: true },
 ];
 
-Object.assign(window, { CONTACTS, HOME, SICUREZZA, ANTINCENDIO, FORMAZIONE_CATS, CORSI, MEDICINA, CERTIFICAZIONI, FAQ_GENERAL, AUTOCHECK, CHECKLIST, NETWORK, STRESS_TEST });
+Object.assign(window, { CONTACTS, HOME, SICUREZZA, ANTINCENDIO, FORMAZIONE_CATS, CORSI, MEDICINA, CERTIFICAZIONI, FAQ_GENERAL, SERVIZI_HOME, FAQ_SERVIZI, AUTOCHECK, CHECKLIST, NETWORK, STRESS_TEST });

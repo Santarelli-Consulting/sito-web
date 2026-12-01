@@ -23,7 +23,7 @@ function HomePage({ onNav }) {
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" style={{ fontSize: 16, padding: '15px 28px' }} onClick={() => onNav('contatti')}>Richiedi un check preliminare <I.arrow width="17" height="17" className="arrow" /></button>
-            <button className="btn btn-outline-light" style={{ fontSize: 16, padding: '15px 28px' }} onClick={() => onNav('sicurezza')}>Scopri le aree di intervento</button>
+            <button className="btn btn-outline-light" style={{ fontSize: 16, padding: '15px 28px' }} onClick={() => scrollToAnchor('servizi')}>Vedi i servizi e i prezzi indicativi</button>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px 36px', marginTop: 52, paddingTop: 36, borderTop: '1px solid rgba(255,255,255,.22)' }}>
             {HOME.stats.map((s, i) => (
@@ -38,7 +38,7 @@ function HomePage({ onNav }) {
 
       {/* INTRO */}
       <section className="section">
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr 1.1fr', gap: 72, alignItems: 'center' }}>
+        <div className="container intro-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.1fr', gap: 72, alignItems: 'center' }}>
           <div className="reveal">
             <div className="eyebrow">Il nostro approccio</div>
             <h2 style={{ marginBottom: 22 }}>La sicurezza deve funzionare anche nella realtà.</h2>
@@ -53,6 +53,8 @@ function HomePage({ onNav }) {
           </div>
         </div>
       </section>
+
+      <style>{`@media (max-width: 860px){ .intro-grid{ grid-template-columns: minmax(0,1fr) !important; gap: 24px !important; } }`}</style>
 
       {/* 4 AREE */}
       <section className="section bg-light">
@@ -70,6 +72,31 @@ function HomePage({ onNav }) {
                 <span className="link-arrow" style={{ fontSize: 14 }}>Scopri di più <I.arrow width="14" height="14" className="arrow" /></span>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SERVIZI E PREZZI INDICATIVI — tutto in home, nessuna pagina per servizio */}
+      <section className="section" id="servizi">
+        <div className="container">
+          <SectionTitle eyebrow="Servizi" title="Cosa facciamo e quanto costa, in modo indicativo." intro="Il prezzo preciso dipende da attività, numero di persone e sede. Dopo una telefonata gratuita ricevi un preventivo chiaro, senza costi nascosti." />
+          <div className="grid grid-3">
+            {SERVIZI_HOME.map((v) => (
+              <article key={v.id} id={v.id} className="card reveal" style={{ gap: 10 }}>
+                <h3 style={{ marginBottom: 4 }}>{v.titolo}</h3>
+                <p style={{ margin: 0, fontSize: 14, color: 'var(--gray-500)' }}><strong>Per chi:</strong> {v.per}</p>
+                <p style={{ margin: 0, flexGrow: 1 }}>{v.cosa}</p>
+                <div style={{ marginTop: 6, paddingTop: 12, borderTop: '1px solid var(--gray-200)', fontSize: 14.5 }}>
+                  <span style={{ color: 'var(--gray-500)' }}>Prezzo indicativo ({v.formula}): </span>
+                  <strong>{v.prezzo || 'su preventivo gratuito'}</strong>
+                </div>
+                <span className="link-arrow" style={{ fontSize: 14, cursor: 'pointer' }} onClick={() => onNav(v.target)}>Approfondisci <I.arrow width="14" height="14" className="arrow" /></span>
+              </article>
+            ))}
+          </div>
+          <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginTop: 40 }}>
+            <a className="btn btn-primary" href="/check-obblighi/">Fai il check obblighi gratuito <I.arrow width="17" height="17" className="arrow" /></a>
+            <button className="btn btn-outline" onClick={() => onNav('contatti')}>Chiedi un preventivo</button>
           </div>
         </div>
       </section>
@@ -160,25 +187,6 @@ function HomePage({ onNav }) {
           @media(max-width:520px){ .values-strip{ grid-template-columns:1fr !important;} }`}</style>
       </section>
 
-      {/* TESTIMONIANZE */}
-      <section className="section">
-        <div className="container">
-          <SectionTitle eyebrow="Dicono di noi" title="Il valore si vede sul campo." intro="Testimonianze in fase di raccolta." />
-          <div className="grid grid-3">
-            {HOME.testimonials.map((t, i) => (
-              <figure key={i} className="card reveal" style={{ margin: 0 }}>
-                <div style={{ color: 'var(--red)', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 40, lineHeight: .6, marginBottom: 16 }}>&ldquo;</div>
-                <blockquote style={{ margin: 0, flexGrow: 1 }}><p style={{ color: 'var(--gray-700)', fontSize: 16 }}>{t.q}</p></blockquote>
-                <figcaption style={{ marginTop: 18, paddingTop: 18, borderTop: '1px solid var(--gray-200)' }}>
-                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 14.5, color: 'var(--ink)' }}>{t.a}</div>
-                  <div style={{ fontSize: 13.5, color: 'var(--gray-500)' }}>{t.place}</div>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* LEAD MAGNET — secondario rispetto al quiz sopra */}
       <section className="section bg-light" style={{ paddingTop: 64, paddingBottom: 64 }}>
         <div className="container">
@@ -190,7 +198,7 @@ function HomePage({ onNav }) {
       <section className="section bg-light">
         <div className="container container-narrow">
           <SectionTitle eyebrow="Domande frequenti" title="Le risposte alle domande più comuni" />
-          <FAQ items={FAQ_GENERAL} title="" />
+          <FAQ items={FAQ_SERVIZI.concat(FAQ_GENERAL)} title="" />
         </div>
       </section>
     </div>
