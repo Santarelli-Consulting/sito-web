@@ -25,9 +25,9 @@ function FAQ({ items, title = 'Domande frequenti' }) {
 // ─── Problema / Rischio / Soluzione ───────────────────────
 function PRS({ problem, rischio, benefit }) {
   const rows = [
-    { k: 'Il problema', v: problem, c: 'var(--gray-500)', bg: 'var(--gray-50)', bd: 'var(--gray-200)' },
-    { k: 'Il rischio', v: rischio, c: 'var(--gray-500)', bg: 'var(--gray-50)', bd: 'var(--gray-200)' },
-    { k: 'La soluzione', v: benefit, c: 'var(--gray-900)', bg: 'var(--red-tint)', bd: 'transparent', accent: true },
+    { k: 'La situazione', v: problem, c: 'var(--gray-500)', bg: 'var(--gray-50)', bd: 'var(--gray-200)' },
+    { k: 'Cosa facciamo', v: benefit, c: 'var(--gray-900)', bg: 'var(--red-tint)', bd: 'transparent', accent: true },
+    { k: 'Cosa ottieni', v: rischio, c: 'var(--gray-500)', bg: 'var(--gray-50)', bd: 'var(--gray-200)' },
   ].filter(r => r.v);
   return (
     <div className="prs-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${rows.length}, 1fr)`, gap: 20, margin: '8px 0 8px' }}>
@@ -59,9 +59,8 @@ function AntincendioPage({ onNav }) {
   useReveal();
   return (
     <div className="page">
-      <section className="hero-sub">
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/antincendio.webp)' }}>
         <div className="container">
-          <I.flame className="hero-watermark" style={{ display: window.innerWidth > 860 ? 'block' : 'none' }} />
           <div className="hero-text-col">
             <div className="eyebrow">Antincendio</div>
             <h1 style={{ marginBottom: 16 }}>{stripDot(ANTINCENDIO.h1)}</h1>
@@ -149,7 +148,7 @@ function SicurezzaDetailPage({ slug, onNav }) {
 
   return (
     <div className="page">
-      <section className="hero-sub">
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/sicurezza.jpg)' }}>
         <div className="container">
           <a href={toHref('sicurezza')} onClick={(e) => { e.preventDefault(); onNav('sicurezza'); }} className="link-arrow" style={{ fontSize: 14, marginBottom: 18 }}>
             <I.arrow width="14" height="14" style={{ transform: 'rotate(180deg)' }} /> Sicurezza sul Lavoro
@@ -323,7 +322,7 @@ function CorsoDetailPage({ slug, onNav }) {
 
   return (
     <div className="page">
-      <section className="hero-sub">
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/formazione.jpg)' }}>
         <div className="container">
           <a href={toHref('formazione')} onClick={(e) => { e.preventDefault(); onNav('formazione'); }} className="link-arrow" style={{ fontSize: 14, marginBottom: 18 }}>
             <I.arrow width="14" height="14" style={{ transform: 'rotate(180deg)' }} /> Formazione{cat ? ' · ' + cat.title : ''}
@@ -378,9 +377,8 @@ function MedicinaPage({ onNav }) {
   useReveal();
   return (
     <div className="page">
-      <section className="hero-sub">
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/chi-siamo.jpg)' }}>
         <div className="container">
-          <I.stetho className="hero-watermark" style={{ display: window.innerWidth > 860 ? 'block' : 'none' }} />
           <div className="hero-text-col">
             <div className="eyebrow">Medicina del Lavoro</div>
             <h1 style={{ marginBottom: 16 }}>Sorveglianza sanitaria coordinata con la sicurezza aziendale</h1>
@@ -427,9 +425,8 @@ function CertificazioniPage({ onNav }) {
   useReveal();
   return (
     <div className="page">
-      <section className="hero-sub">
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/chi-siamo.jpg)' }}>
         <div className="container">
-          <I.award className="hero-watermark" style={{ display: window.innerWidth > 860 ? 'block' : 'none' }} />
           <div className="hero-text-col">
             <div className="eyebrow">Certificazioni</div>
             <h1 style={{ marginBottom: 16 }}>Sistemi di gestione che migliorano organizzazione e competitività</h1>

@@ -214,9 +214,8 @@ function ChiSiamoPage({ onNav }) {
   const metodo = ['Ascolto', 'Sopralluogo', 'Analisi', 'Piano operativo', 'Intervento', 'Assistenza nel tempo'];
   return (
     <div className="page">
-      <section className="hero-sub">
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/chi-siamo.jpg)' }}>
         <div className="container">
-          <I.user className="hero-watermark" style={{ display: window.innerWidth > 860 ? 'block' : 'none' }} />
           <div className="hero-text-col">
             <div className="eyebrow">Chi siamo</div>
             <h1 style={{ marginBottom: 16 }}>Competenza costruita sul campo</h1>
@@ -358,7 +357,7 @@ function ContattiPage() {
 
   return (
     <div className="page">
-      <section className="hero-sub">
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/chi-siamo.jpg)' }}>
         <div className="container">
           <div className="eyebrow">Contatti</div>
           <h1 style={{ marginBottom: 16 }}>Parliamo della tua azienda</h1>
