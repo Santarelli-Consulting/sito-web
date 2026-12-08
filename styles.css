@@ -243,6 +243,8 @@ strong { color: var(--gray-900); font-weight: 600; }
 .hero-photo .eyebrow::before { background: #fff; }
 .hero-photo .subtitle, .hero-photo p, .hero-photo .lead { color: rgba(255,255,255,.92); text-shadow: 0 1px 14px rgba(0,0,0,.45); }
 .hero-photo.hero-photo-sub { padding: 88px 0 68px; }
+.hero-photo-sub .subtitle { font-size: 19px; }
+.hero-photo-sub .link-arrow { color: #fff; }
 
 .hero-sub { background: var(--gray-100); padding: 84px 0 60px; border-bottom: 1px solid var(--gray-200); position: relative; overflow: hidden; }
 .hero-sub .hero-watermark { position: absolute; right: 2%; top: 50%; transform: translateY(-50%); width: 220px; height: 220px; color: var(--gray-200); opacity: .7; pointer-events: none; z-index: 0; }
