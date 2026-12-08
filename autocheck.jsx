@@ -36,8 +36,8 @@ function AutoCheck({ onNav, compact }) {
 
   let level, msg, color;
   if (pct >= 83) { level = 'Buona base'; color = '#1F8A5B'; msg = 'La tua azienda sembra ben organizzata. Un confronto ci permette di verificare i dettagli e mantenere tutto aggiornato nel tempo.'; }
-  else if (pct >= 50) { level = 'Da rafforzare'; color = '#C8102E'; msg = 'Ci sono aree da sistemare per essere pienamente in regola. Con un check preliminare individuiamo priorità e interventi.'; }
-  else { level = 'Diverse criticità'; color = '#C8102E'; msg = 'Emergono più punti scoperti che espongono a rischi e sanzioni. Conviene un confronto rapido per mettere in sicurezza l’azienda.'; }
+  else if (pct >= 50) { level = 'Da rafforzare'; color = '#C8102E'; msg = 'Ci sono aree da sistemare. Con un check preliminare individuiamo priorità e interventi.'; }
+  else { level = 'Diverse criticità'; color = '#C8102E'; msg = 'Emergono più punti da sistemare. Conviene un confronto rapido per capire le priorità e mettere in ordine l’azienda.'; }
 
   const opts = [{ k: 'si', l: 'Sì' }, { k: 'no', l: 'No' }, { k: 'ns', l: 'Non so' }];
 
@@ -47,7 +47,7 @@ function AutoCheck({ onNav, compact }) {
         {/* Domande */}
         <div style={{ padding: 'clamp(28px,4vw,44px)' }}>
           <div className="eyebrow">Autovalutazione · 1 minuto</div>
-          <h2 style={{ fontSize: 'clamp(24px,2.6vw,32px)', marginBottom: 8 }}>La tua azienda è in regola con la sicurezza?</h2>
+          <h2 style={{ fontSize: 'clamp(24px,2.6vw,32px)', marginBottom: 8 }}>A che punto è la sicurezza della tua azienda?</h2>
           <p style={{ color: 'var(--gray-500)', marginBottom: 28, fontSize: 15.5 }}>Rispondi a 6 domande e scopri subito il livello di conformità, senza lasciare dati.</p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

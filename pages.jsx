@@ -116,7 +116,7 @@ function HomePage({ onNav }) {
       {/* METODO */}
       <section className="section bg-light">
         <div className="container">
-          <SectionTitle eyebrow="Metodo di lavoro" title="Cinque fasi, nessuna sorpresa." intro="Un percorso lineare, dallo studio della situazione reale all’assistenza nel tempo." />
+          <SectionTitle eyebrow="Metodo di lavoro" title="Cinque fasi, dalla prima analisi all’assistenza nel tempo." intro="Un percorso lineare, dallo studio della situazione reale all’assistenza nel tempo." />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 0, position: 'relative' }} className="method-row">
             {HOME.method.map((m, i) => (
               <div key={i} className="reveal" style={{ padding: '0 22px 0 0', position: 'relative' }}>
