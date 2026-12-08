@@ -333,7 +333,7 @@ const SERVIZI_HOME = [
   { id: 'dvr', titolo: 'DVR – Valutazione dei rischi', per: 'Nuove attività e imprese da aggiornare', cosa: 'Il documento di valutazione dei rischi costruito sulla tua attività reale, non su un modello standard.', prezzo: null, formula: 'una tantum', target: 'sicurezza/dvr' },
   { id: 'formazione', titolo: 'Formazione dei lavoratori', per: 'Chi assume o deve aggiornare il personale', cosa: 'Corsi sulla sicurezza per lavoratori, preposti e dirigenti, con esempi concreti e parte pratica quando prevista.', prezzo: null, formula: 'a persona', target: 'formazione' },
   { id: 'primo-soccorso', titolo: 'Primo soccorso', per: 'Aziende e attività con addetti da formare', cosa: 'Formazione degli addetti al primo soccorso, con prove pratiche.', prezzo: null, formula: 'a persona', target: 'formazione' },
-  { id: 'blsd', titolo: 'BLSD e defibrillatore', per: 'Società sportive, palestre, aziende, enti', cosa: 'Corso di rianimazione e uso del defibrillatore semiautomatico, teorico e pratico.', prezzo: 'da 95 €', formula: 'a persona', target: 'formazione/blsd' },
+  { id: 'blsd', titolo: 'BLSD e defibrillatore', per: 'Società sportive, palestre, aziende, enti', cosa: 'Corso di rianimazione e uso del defibrillatore semiautomatico, teorico e pratico.', prezzo: null, formula: 'a persona', target: 'formazione/blsd' },
   { id: 'antincendio', titolo: 'Rischio incendio e addetti antincendio', per: 'Uffici, negozi, attività aperte al pubblico, cantieri', cosa: 'Valutazione del rischio incendio, misure di prevenzione e formazione degli addetti.', prezzo: null, formula: 'secondo la struttura', target: 'antincendio' },
   { id: 'planimetrie', titolo: 'Planimetrie e piano di emergenza', per: 'Sedi, negozi, studi, locali con pubblico', cosa: 'Planimetrie di emergenza con vie di esodo e punti di raccolta, e piano di emergenza.', prezzo: null, formula: 'secondo la sede', target: 'sicurezza/piani-emergenza' },
 ];
@@ -341,11 +341,11 @@ const SERVIZI_HOME = [
 // Domande che le persone (e le AI) fanno davvero. Nessuna cifra: i prezzi li decide Sara.
 const FAQ_SERVIZI = [
   { q: 'Cosa deve fare una nuova attività per la sicurezza sul lavoro?', a: 'Chi ha dipendenti deve valutare i rischi (DVR), formare i lavoratori, designare e formare gli addetti a primo soccorso e antincendio e, se serve, nominare il medico competente. Con il check obblighi gratuito vedi in due minuti cosa riguarda la tua attività.' },
-  { q: 'Quanto costa un corso BLSD?', a: 'Dipende dal numero di partecipanti e dal luogo del corso. Il prezzo è indicativo e si conferma con un preventivo gratuito: basta scrivere il numero di persone, la sede e il periodo.' },
+  { q: 'Quanto costa un corso BLSD?', a: 'Il costo dipende dal numero di partecipanti e dal luogo del corso. Si definisce con un preventivo gratuito: basta scrivere il numero di persone, la sede e il periodo.' },
   { q: 'Chi deve avere un defibrillatore?', a: 'Le società sportive hanno obblighi specifici sul defibrillatore e sulle persone formate a usarlo. Per aziende e altre attività dipende dal tipo di struttura: lo verifichiamo insieme, senza impegno.' },
   { q: 'Fate formazione sia in azienda sia in aula?', a: 'Sì, dove serve: nella tua sede o in aula, secondo il numero di persone e il tipo di corso.' },
   { q: 'Che differenza c’è tra RSPP e DVR?', a: 'Il DVR è il documento che valuta i rischi dell’attività. L’RSPP è la persona che coordina il servizio di prevenzione e protezione e segue l’azienda nel tempo.' },
-  { q: 'Posso chiedere un preventivo senza impegno?', a: 'Sì. Scrivi a consulting.santarelli@gmail.com o chiama il 388 126 0689: ti rispondiamo con un prezzo indicativo e il tempo necessario.' },
+  { q: 'Posso chiedere un preventivo senza impegno?', a: 'Sì. Scrivi a consulting.santarelli@gmail.com o chiama il 388 126 0689: ti rispondiamo con una proposta chiara e il tempo necessario.' },
 ];
 
 // ── Checklist gratuita (lead magnet) ────────────────────

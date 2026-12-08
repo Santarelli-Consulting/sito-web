@@ -54,7 +54,7 @@ const apertura = {
   sicurezza: 'Consulenza sulla sicurezza sul lavoro per imprese, attività commerciali ed enti: valutazione dei rischi, RSPP esterno e piani di emergenza.',
   formazione: 'Corsi sulla sicurezza per lavoratori, preposti e dirigenti, con primo soccorso, BLSD e defibrillatore.',
   antincendio: 'Valutazione del rischio incendio, misure di prevenzione e formazione degli addetti antincendio.',
-  contatti: 'Scrivi o chiama: ti rispondiamo con un prezzo indicativo e il tempo necessario, senza impegno.',
+  contatti: 'Scrivi o chiama: ti rispondiamo con una proposta chiara e il tempo necessario, senza impegno.',
 };
 const apriPagina = (r) => apertura[r] || apertura[r.split('/')[0]] || (servizioPer(r) ? servizioPer(r).cosa : '');
 
@@ -69,7 +69,8 @@ for (const r of rotte) {
     s ? `<h2>${esc(s.titolo)}</h2><p>${esc(s.cosa)}</p><p><strong>Per chi:</strong> ${esc(s.per)}.</p>${s.prezzo ? `<p><strong>Prezzo indicativo:</strong> ${esc(s.prezzo)} ${esc(s.formula || '')}, IVA esclusa.</p>` : ''}` : '',
     `<h2>Tutti i servizi</h2><ul>${SERVIZI_HOME.map((v) => `<li><strong>${esc(v.titolo)}</strong>: ${esc(v.cosa)}</li>`).join('')}</ul>`,
     `<h2>Domande frequenti</h2>${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}`,
-    `<h2>Come chiedere un preventivo</h2><p>Scrivi a ${CONTACTS.email} indicando il numero di persone, la sede e il periodo che ti interessa. Ti rispondiamo con un prezzo indicativo, IVA esclusa, e il tempo necessario.</p>`,
+    `<h2>Come chiedere un preventivo</h2><p>Scrivi a ${CONTACTS.email} indicando il numero di persone, la sede e il periodo che ti interessa. Ti rispondiamo con una proposta chiara e il tempo necessario, senza impegno.</p>`,
+    `<aside><h2>Chi scrive questa pagina</h2><p><strong>Sara Santarelli</strong>, RSPP e formatrice sulla sicurezza sul lavoro, Santarelli Consulting, Cassina de’ Pecchi (MI). Partita IVA ${esc(CONTACTS.piva || '')}.</p><p>Ultimo aggiornamento: 8 dicembre 2026. Le norme citate vanno verificate sui testi ufficiali (Gazzetta Ufficiale, Normattiva) prima di un intervento.</p></aside>`,
     `<h2>Contatti</h2><p>Telefono <a href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a> · <a href="mailto:${CONTACTS.email}">${CONTACTS.email}</a> · <a href="/check-obblighi/">Check obblighi gratuito</a></p>`,
     `<p><a href="/">Torna alla home</a></p>`,
   ].filter(Boolean).join('\n');
