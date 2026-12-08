@@ -79,7 +79,7 @@ function HomePage({ onNav }) {
       {/* SERVIZI E PREZZI INDICATIVI — tutto in home, nessuna pagina per servizio */}
       <section className="section" id="servizi">
         <div className="container">
-          <SectionTitle eyebrow="Servizi" title="Cosa facciamo e quanto costa, in modo indicativo." intro="Il prezzo preciso dipende da attività, numero di persone e sede. Dopo una telefonata gratuita ricevi un preventivo chiaro, senza costi nascosti." />
+          <SectionTitle eyebrow="Servizi" title="Cosa facciamo e quanto costa, in modo indicativo." intro="Il prezzo preciso dipende da attività, numero di persone e sede. Scrivi il numero di persone, la sede e il periodo: ricevi un preventivo chiaro, senza costi nascosti." />
           <div className="grid grid-3">
             {SERVIZI_HOME.map((v) => (
               <article key={v.id} id={v.id} className="card reveal" style={{ gap: 10 }}>

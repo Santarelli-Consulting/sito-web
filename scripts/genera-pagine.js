@@ -48,6 +48,16 @@ const nome = (r) => titoli[r] || r.split('/').pop().replace(/-/g, ' ').replace(/
 const servizioPer = (r) => SERVIZI_HOME.find((s) => s.target === r) ||
   SERVIZI_HOME.find((s) => s.target && s.target.includes('/') && r.startsWith(s.target + '/'));
 
+// Una frase d'apertura per pagina, scritta solo con i fatti già presenti nel sito.
+const apertura = {
+  'chi-siamo': 'Sara Santarelli è RSPP e formatrice sulla sicurezza sul lavoro. Segue le imprese con un unico referente, dall’analisi all’assistenza nel tempo.',
+  sicurezza: 'Consulenza sulla sicurezza sul lavoro per imprese, attività commerciali ed enti: valutazione dei rischi, RSPP esterno e piani di emergenza.',
+  formazione: 'Corsi sulla sicurezza per lavoratori, preposti e dirigenti, con primo soccorso, BLSD e defibrillatore.',
+  antincendio: 'Valutazione del rischio incendio, misure di prevenzione e formazione degli addetti antincendio.',
+  contatti: 'Scrivi o chiama: ti rispondiamo con un prezzo indicativo e il tempo necessario, senza impegno.',
+};
+const apriPagina = (r) => apertura[r] || apertura[r.split('/')[0]] || (servizioPer(r) ? servizioPer(r).cosa : '');
+
 const base = fs.readFileSync('index.html', 'utf8');
 
 for (const r of rotte) {
@@ -55,10 +65,11 @@ for (const r of rotte) {
   const s = servizioPer(r);
   const corpo = [
     `<h1>${esc(nome(r))}</h1>`,
-    `<p>Santarelli Consulting, Sara Santarelli RSPP e formatrice, a Cassina de’ Pecchi (MI) e in tutta Italia.</p>`,
+    `<p>${esc(apriPagina(r))} Santarelli Consulting opera a Cassina de’ Pecchi (MI) e in tutta Italia.</p>`,
     s ? `<h2>${esc(s.titolo)}</h2><p>${esc(s.cosa)}</p><p><strong>Per chi:</strong> ${esc(s.per)}.</p>${s.prezzo ? `<p><strong>Prezzo indicativo:</strong> ${esc(s.prezzo)} ${esc(s.formula || '')}, IVA esclusa.</p>` : ''}` : '',
     `<h2>Tutti i servizi</h2><ul>${SERVIZI_HOME.map((v) => `<li><strong>${esc(v.titolo)}</strong>: ${esc(v.cosa)}</li>`).join('')}</ul>`,
     `<h2>Domande frequenti</h2>${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}`,
+    `<h2>Come chiedere un preventivo</h2><p>Scrivi a ${CONTACTS.email} indicando il numero di persone, la sede e il periodo che ti interessa. Ti rispondiamo con un prezzo indicativo, IVA esclusa, e il tempo necessario.</p>`,
     `<h2>Contatti</h2><p>Telefono <a href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a> · <a href="mailto:${CONTACTS.email}">${CONTACTS.email}</a> · <a href="/check-obblighi/">Check obblighi gratuito</a></p>`,
     `<p><a href="/">Torna alla home</a></p>`,
   ].filter(Boolean).join('\n');

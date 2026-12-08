@@ -341,7 +341,7 @@ const SERVIZI_HOME = [
 // Domande che le persone (e le AI) fanno davvero. Nessuna cifra: i prezzi li decide Sara.
 const FAQ_SERVIZI = [
   { q: 'Cosa deve fare una nuova attività per la sicurezza sul lavoro?', a: 'Chi ha dipendenti deve valutare i rischi (DVR), formare i lavoratori, designare e formare gli addetti a primo soccorso e antincendio e, se serve, nominare il medico competente. Con il check obblighi gratuito vedi in due minuti cosa riguarda la tua attività.' },
-  { q: 'Quanto costa un corso BLSD?', a: 'Dipende dal numero di partecipanti e dal luogo del corso. Il prezzo è indicativo e si conferma con un preventivo gratuito dopo una telefonata.' },
+  { q: 'Quanto costa un corso BLSD?', a: 'Dipende dal numero di partecipanti e dal luogo del corso. Il prezzo è indicativo e si conferma con un preventivo gratuito: basta scrivere il numero di persone, la sede e il periodo.' },
   { q: 'Chi deve avere un defibrillatore?', a: 'Le società sportive hanno obblighi specifici sul defibrillatore e sulle persone formate a usarlo. Per aziende e altre attività dipende dal tipo di struttura: lo verifichiamo insieme, senza impegno.' },
   { q: 'Fate formazione sia in azienda sia in aula?', a: 'Sì, dove serve: nella tua sede o in aula, secondo il numero di persone e il tipo di corso.' },
   { q: 'Che differenza c’è tra RSPP e DVR?', a: 'Il DVR è il documento che valuta i rischi dell’attività. L’RSPP è la persona che coordina il servizio di prevenzione e protezione e segue l’azienda nel tempo.' },
