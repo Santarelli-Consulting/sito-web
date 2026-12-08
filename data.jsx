@@ -201,7 +201,7 @@ const SICUREZZA = [
     problem: 'Volontari e operatori hanno bisogno di preparazione concreta e di procedure realmente utilizzabili sul campo.',
     rischio: 'Volontari preparati con esercitazioni pratiche e procedure che usano davvero.',
     benefit: 'Docenza e affiancamento da chi ha esperienza operativa diretta, con esercitazioni pratiche e debriefing.',
-    includes: ['Corsi base per nuovi volontari', 'Aggiornamenti periodici operativi', 'Redazione di piani di emergenza', 'Esercitazioni sul campo', 'Debriefing tecnico e relazione'],
+    includes: ['Corsi base per nuovi volontari', 'Aggiornamenti periodici operativi', 'Redazione di piani di emergenza su incarico di Comuni ed enti', 'Esercitazioni sul campo', 'Debriefing tecnico e relazione'],
     cta: 'Contattaci per la tua organizzazione',
     faq: [],
   },
