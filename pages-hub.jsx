@@ -148,7 +148,7 @@ function SicurezzaDetailPage({ slug, onNav }) {
 
   return (
     <div className="page">
-      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/' + ({ 'piani-emergenza': 'piani-emergenza.webp', 'sicurezza-cantieri': 'cantieri.webp' }[s.slug] || 'sicurezza.jpg') + ')' }}>
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/' + ({ 'piani-emergenza': 'piani-emergenza.webp', 'sicurezza-cantieri': 'cantieri.webp', 'manuale-haccp': 'haccp.webp' }[s.slug] || 'sicurezza.jpg') + ')' }}>
         <div className="container">
           <a href={toHref('sicurezza')} onClick={(e) => { e.preventDefault(); onNav('sicurezza'); }} className="link-arrow" style={{ fontSize: 14, marginBottom: 18 }}>
             <I.arrow width="14" height="14" style={{ transform: 'rotate(180deg)' }} /> Sicurezza sul Lavoro
