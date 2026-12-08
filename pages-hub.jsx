@@ -59,7 +59,7 @@ function AntincendioPage({ onNav }) {
   useReveal();
   return (
     <div className="page">
-      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/home-hero.jpg)' }}>
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/antincendio.webp)' }}>
         <div className="container">
           <div className="hero-text-col">
             <div className="eyebrow">Antincendio</div>
