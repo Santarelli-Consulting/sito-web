@@ -63,16 +63,39 @@ const base = fs.readFileSync('index.html', 'utf8');
 for (const r of rotte) {
   const titolo = nome(r) + ' | Santarelli Consulting';
   const s = servizioPer(r);
+  // Immagine generica già presente nel sito: nessuna persona riconoscibile.
+  const immagine = r.startsWith('sicurezza') ? 'assets/sicurezza.jpg'
+    : r.startsWith('formazione') ? 'assets/formazione.jpg'
+    : 'assets/home-hero.jpg';
+  const card = (titolo, testo) => `<div class="card" style="padding:24px"><h3>${esc(titolo)}</h3><p>${esc(testo)}</p></div>`;
   const corpo = [
+    `<section class="section-sm bg-ink"><div class="container">`,
+    `<div class="eyebrow">Santarelli Consulting · Cassina de’ Pecchi (MI)</div>`,
     `<h1>${esc(nome(r))}</h1>`,
-    `<p>${esc(apriPagina(r))} Santarelli Consulting opera a Cassina de’ Pecchi (MI) e in tutta Italia.</p>`,
-    s ? `<h2>${esc(s.titolo)}</h2><p>${esc(s.cosa)}</p><p><strong>Per chi:</strong> ${esc(s.per)}.</p>${s.prezzo ? `<p><strong>Prezzo indicativo:</strong> ${esc(s.prezzo)} ${esc(s.formula || '')}, IVA esclusa.</p>` : ''}` : '',
-    `<h2>Tutti i servizi</h2><ul>${SERVIZI_HOME.map((v) => `<li><strong>${esc(v.titolo)}</strong>: ${esc(v.cosa)}</li>`).join('')}</ul>`,
-    `<h2>Domande frequenti</h2>${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}`,
-    `<h2>Come chiedere un preventivo</h2><p>Scrivi a ${CONTACTS.email} indicando il numero di persone, la sede e il periodo che ti interessa. Ti rispondiamo con una proposta chiara e il tempo necessario, senza impegno.</p>`,
-    `<aside><h2>Chi scrive questa pagina</h2><p><strong>Sara Santarelli</strong>, RSPP e formatrice sulla sicurezza sul lavoro, Santarelli Consulting, Cassina de’ Pecchi (MI). Partita IVA ${esc(CONTACTS.piva || '')}.</p><p>Ultimo aggiornamento: 8 dicembre 2026. Le norme citate vanno verificate sui testi ufficiali (Gazzetta Ufficiale, Normattiva) prima di un intervento.</p></aside>`,
-    `<h2>Contatti</h2><p>Telefono <a href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a> · <a href="mailto:${CONTACTS.email}">${CONTACTS.email}</a> · <a href="/check-obblighi/">Check obblighi gratuito</a></p>`,
-    `<p><a href="/">Torna alla home</a></p>`,
+    `<p class="lead">${esc(apriPagina(r))}</p>`,
+    `<p><a class="btn btn-primary" href="/contatti">Chiedi un preventivo</a> <a class="btn btn-outline-light" href="/check-obblighi/">Check obblighi gratuito</a></p>`,
+    `<img src="${immagine}" alt="Attività di sicurezza sul lavoro in azienda" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-top:24px">`,
+    `</div></section>`,
+    `<section class="section"><div class="container">`,
+    `<div class="eyebrow">In breve</div>`,
+    `<h2 class="section-title">Come lavoriamo</h2>`,
+    `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:24px">`,
+    card('Per chi', s ? s.per : 'Imprese, attività commerciali ed enti con dipendenti.'),
+    card('Cosa facciamo', s ? s.cosa : 'Consulenza e formazione sulla sicurezza sul lavoro, costruita sull’attività reale.'),
+    card('Come funziona', 'Un unico referente, una verifica preliminare gratuita senza impegno e una proposta chiara.'),
+    `</div></div></section>`,
+    `<section class="section bg-light"><div class="container container-narrow">`,
+    `<div class="eyebrow">Domande frequenti</div>`,
+    `<h2 class="section-title">Le risposte in breve</h2>`,
+    faq.map((f) => `<details style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px 20px;margin-top:12px"><summary style="cursor:pointer;font-weight:600">${esc(f.q)}</summary><p style="margin-top:10px">${esc(f.a)}</p></details>`).join('\n'),
+    `</div></section>`,
+    `<section class="section"><div class="container container-narrow">`,
+    `<h2 class="section-title">Come chiedere un preventivo</h2>`,
+    `<p>Scrivi a <a href="mailto:${CONTACTS.email}">${CONTACTS.email}</a> indicando il numero di persone, la sede e il periodo. Ti rispondiamo con una proposta chiara e il tempo necessario, senza impegno.</p>`,
+    `<p>Telefono <a href="${CONTACTS.phoneHref}">${CONTACTS.phone}</a></p>`,
+    `<p><a class="btn btn-primary" href="/contatti">Vai alla pagina contatti</a></p>`,
+    `<aside style="margin-top:32px;padding:20px;border-left:3px solid #c8102e;background:#f5f5f5"><h3>Chi scrive questa pagina</h3><p><strong>Sara Santarelli</strong>, RSPP e formatrice sulla sicurezza sul lavoro, Santarelli Consulting, Cassina de’ Pecchi (MI). Partita IVA ${esc(CONTACTS.piva || '')}.</p><p>Ultimo aggiornamento: 8 dicembre 2026. Le norme citate vanno verificate sui testi ufficiali (Gazzetta Ufficiale, Normattiva) prima di un intervento.</p></aside>`,
+    `</div></section>`,
   ].filter(Boolean).join('\n');
 
   let h = base;
