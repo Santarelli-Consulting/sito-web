@@ -26,4 +26,6 @@ jobs:
         run: |
           git config --global user.name "pubblicazione-automatica"
           git config --global user.email "pubblicazione@users.noreply.github.com"
+      - name: Autorizza la scrittura su gh-pages
+        run: git remote set-url origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
       - run: node scripts/deploy.js
