@@ -32,7 +32,7 @@ const HOME = {
     { icon: 'helmet', t: 'Esperienza sul campo', b: 'Non solo teoria: conoscenza diretta di cantieri, magazzini e attività reali.' },
     { icon: 'doc', t: 'Documentazione personalizzata', b: 'Documenti che descrivono la tua impresa, non modelli standard.' },
     { icon: 'badge', t: 'Formazione pratica', b: 'Corsi con esempi concreti ed esercitazioni quando previste.' },
-    { icon: 'clipboard', t: 'Supporto durante le ispezioni', b: 'Affiancamento durante i controlli di ATS, Ispettorato e Vigili del Fuoco.' },
+    { icon: 'clipboard', t: 'Supporto durante le ispezioni', b: 'Ti seguiamo anche nei rapporti con gli enti: ogni passo è pensato per la tua azienda.' },
     { icon: 'network', t: 'Rete di professionisti', b: 'Medici competenti, tecnici e formatori qualificati attivati quando servono.' },
     { icon: 'map', t: 'Operatività nazionale', b: 'Interventi su tutta Italia, con basi in Lombardia, Lazio e Abruzzo.' },
     { icon: 'clock', t: 'Tempi chiari', b: 'Scadenze definite e comunicazione trasparente in ogni fase.' },
@@ -83,7 +83,7 @@ const SICUREZZA = [
     h1: 'Un presidio continuativo per la sicurezza della tua azienda.',
     short: 'Assumiamo l’incarico di Responsabile del Servizio di Prevenzione e Protezione e affianchiamo il Datore di Lavoro.',
     problem: 'Il Datore di Lavoro deve nominare un RSPP, ma internamente spesso mancano tempo, competenze aggiornate e continuità.',
-    rischio: 'La nomina mancante o un RSPP non operativo espongono a sanzioni e lasciano l’azienda senza una regia sugli adempimenti.',
+    rischio: 'Un referente che conosce la tua azienda: scadenze e adempimenti li segue lui, tu ti concentri sul tuo lavoro.',
     benefit: 'Un professionista che assume l’incarico, tiene in ordine documenti e scadenze e resta raggiungibile quando serve — con continuità garantita dalla rete.',
     includes: ['Assunzione dell’incarico di RSPP', 'Sopralluoghi periodici programmati', 'Redazione e aggiornamento del DVR', 'Pianificazione degli interventi', 'Riunioni periodiche di prevenzione', 'Gestione delle scadenze', 'Coordinamento con il medico competente', 'Supporto alla formazione', 'Assistenza durante i controlli'],
     cta: 'Richiedi una proposta per il servizio RSPP',
@@ -100,7 +100,7 @@ const SICUREZZA = [
     h1: 'Un documento costruito sulla tua azienda.',
     short: 'Il DVR deve descrivere realmente l’attività, i rischi presenti e le misure adottate.',
     problem: 'Molti DVR sono modelli generici che non rispecchiano ciò che accade davvero in azienda.',
-    rischio: 'Un DVR assente o incoerente è la prima contestazione in caso di ispezione o infortunio, con responsabilità dirette per il Datore di Lavoro.',
+    rischio: 'Un DVR aggiornato e coerente con l’attività rende più semplice gestire controlli e verifiche.',
     benefit: 'Un documento costruito sul lavoro reale — mansioni, ambienti e attrezzature — difendibile davanti agli organi di vigilanza e utile a gestire l’azienda.',
     includes: ['Sopralluogo e analisi delle attività', 'Analisi delle mansioni', 'Valutazione di tutti i rischi presenti', 'Individuazione delle misure di prevenzione', 'Programma di miglioramento', 'Aggiornamento a ogni variazione significativa'],
     cta: 'Richiedi la redazione o l’aggiornamento del DVR',
@@ -116,7 +116,7 @@ const SICUREZZA = [
     h1: 'Appalti coperti, interferenze sotto controllo.',
     short: 'Valutazione dei rischi da interferenza per appalti, forniture e lavori affidati a terzi.',
     problem: 'Ogni volta che imprese esterne operano nei tuoi ambienti nascono rischi da interferenza di cui risponde il committente.',
-    rischio: 'Senza DUVRI il committente resta esposto in caso di infortunio di un’impresa terza, oltre alle sanzioni previste.',
+    rischio: 'Con il DUVRI il committente sa come gestire le attività quando lavorano imprese terze.',
     benefit: 'Documento di coordinamento chiaro, responsabilità delimitate e costi della sicurezza esplicitati correttamente nei contratti.',
     includes: ['Redazione del DUVRI', 'Verifica dell’idoneità tecnico-professionale delle imprese', 'Individuazione dei rischi da interferenza', 'Misure di cooperazione e coordinamento', 'Aggiornamento in corso d’opera'],
     cta: 'Richiedi il DUVRI per il tuo appalto',
@@ -172,8 +172,8 @@ const SICUREZZA = [
     metaDesc: 'Preparazione documentale e affiancamento durante i controlli di ATS, Ispettorato del Lavoro e Vigili del Fuoco. Gestione prescrizioni e regolarizzazioni.',
     h1: 'Non affrontare un controllo da solo.',
     short: 'Preparazione documentale e affiancamento durante i controlli degli organi di vigilanza.',
-    problem: 'Un’ispezione arriva spesso senza preavviso e mette sotto pressione chi non è preparato.',
-    rischio: 'Un controllo gestito male trasforma rilievi sanabili in prescrizioni e sanzioni, anche penali.',
+    problem: 'Un’ispezione può arrivare senza preavviso: avere qualcuno che ti affianca aiuta a rispondere con ordine.',
+    rischio: 'Preparare documenti in ordine e spiegare le attività con chiarezza rende più semplice ogni controllo.',
     benefit: 'Pre-audit della documentazione, presenza al fianco del Datore di Lavoro durante il controllo e gestione completa delle prescrizioni.',
     includes: ['Pre-audit documentale', 'Affiancamento durante il sopralluogo ispettivo', 'Gestione delle prescrizioni e regolarizzazioni', 'Interlocuzione con ATS, Ispettorato e Vigili del Fuoco'],
     cta: 'Richiedi assistenza per un controllo',
@@ -272,7 +272,7 @@ const MEDICINA = {
   metaDesc: 'Sorveglianza sanitaria coordinata con la sicurezza aziendale: nomina del medico competente, protocollo sanitario, visite periodiche e giudizi di idoneità.',
   intro: 'Attraverso medici competenti e professionisti qualificati, supportiamo le aziende nella gestione degli obblighi sanitari previsti dalla normativa.',
   problem: 'La sorveglianza sanitaria va coordinata con la valutazione dei rischi: gestita a compartimenti stagni diventa un costo senza valore.',
-  rischio: 'Nomina mancante, protocollo generico o visite fuori scadenza espongono l’azienda a sanzioni e lasciano scoperta la tutela dei lavoratori.',
+  rischio: 'Una nomina chiara, un protocollo sulle attività e le visite mediche in scadenza tengono in ordine la tutela dei lavoratori.',
   benefit: 'Un solo referente coordina medico competente, protocollo e scadenze, in coerenza con DVR e attività reale.',
   blocks: [
     { t: 'Nomina del medico competente', b: 'Individuazione e nomina del medico competente, integrata con RSPP e DVR.' },
@@ -316,7 +316,7 @@ const CERTIFICAZIONI = {
 
 // ── FAQ generali (Home / Chi siamo) ─────────────────────
 const FAQ_GENERAL = [
-  { q: 'Da dove si parte?', a: 'Da un check preliminare gratuito: un sopralluogo per capire la situazione reale, verificare la conformità e individuare le priorità. Senza impegno.' },
+  { q: 'Da dove si parte?', a: 'Da un check preliminare gratuito: un sopralluogo per capire la situazione reale e individuare le priorità. Senza impegno.' },
   { q: 'Quanto costa un RSPP esterno?', a: 'Dipende da settore, numero di lavoratori e complessità dei rischi. Dopo il sopralluogo forniamo un canone annuo chiaro, senza costi nascosti.' },
   { q: 'Quando serve aggiornare il DVR?', a: 'A ogni modifica significativa dell’attività (nuove lavorazioni, macchinari, sede), dopo infortuni rilevanti o quando cambiano le normative applicabili.' },
   { q: 'In quanto tempo siete operativi?', a: 'In genere entro pochi giorni dalla firma dell’incarico. Concordiamo insieme una tempistica chiara per ogni attività.' },
@@ -330,7 +330,7 @@ const FAQ_GENERAL = [
 // quando le conferma si scrive qui, ad esempio prezzo: 'da 90 € a persona'.
 const SERVIZI_HOME = [
   { id: 'rspp', titolo: 'RSPP esterno', per: 'Imprese che non hanno un responsabile interno', cosa: 'Il responsabile del servizio di prevenzione e protezione affidato a un professionista esterno: sopralluoghi, scadenze e supporto nei controlli.', prezzo: null, formula: 'canone annuo', target: 'sicurezza/rspp-esterno' },
-  { id: 'dvr', titolo: 'DVR – Valutazione dei rischi', per: 'Nuove attività e imprese da aggiornare', cosa: 'Il documento di valutazione dei rischi costruito sulla tua attività reale, non su un modello standard.', prezzo: null, formula: 'una tantum', target: 'sicurezza/dvr' },
+  { id: 'dvr', titolo: 'DVR – Valutazione dei rischi', per: 'Nuove attività e imprese da aggiornare', cosa: 'Il documento di valutazione dei rischi costruito sulla tua attività: lavorazioni, spazi, persone.', prezzo: null, formula: 'una tantum', target: 'sicurezza/dvr' },
   { id: 'formazione', titolo: 'Formazione dei lavoratori', per: 'Chi assume o deve aggiornare il personale', cosa: 'Corsi sulla sicurezza per lavoratori, preposti e dirigenti, con esempi concreti e parte pratica quando prevista.', prezzo: null, formula: 'a persona', target: 'formazione' },
   { id: 'primo-soccorso', titolo: 'Primo soccorso', per: 'Aziende e attività con addetti da formare', cosa: 'Formazione degli addetti al primo soccorso, con prove pratiche.', prezzo: null, formula: 'a persona', target: 'formazione' },
   { id: 'blsd', titolo: 'BLSD e defibrillatore', per: 'Società sportive, palestre, aziende, enti', cosa: 'Corso di rianimazione e uso del defibrillatore semiautomatico, teorico e pratico.', prezzo: null, formula: 'a persona', target: 'formazione/blsd' },
@@ -340,11 +340,11 @@ const SERVIZI_HOME = [
 
 // Domande che le persone (e le AI) fanno davvero. Nessuna cifra: i prezzi li decide Sara.
 const FAQ_SERVIZI = [
-  { q: 'Cosa deve fare una nuova attività per la sicurezza sul lavoro?', a: 'Chi ha dipendenti deve valutare i rischi (DVR), formare i lavoratori, designare e formare gli addetti a primo soccorso e antincendio e, se serve, nominare il medico competente. Con il check obblighi gratuito vedi in due minuti cosa riguarda la tua attività.' },
+  { q: 'Cosa deve fare una nuova attività per la sicurezza sul lavoro?', a: 'Di solito servono tre cose: il DVR, la formazione dei lavoratori e gli addetti al primo soccorso e antincendio. Con il check obblighi gratuito vedi in due minuti cosa riguarda la tua attività.' },
   { q: 'Quanto costa un corso BLSD?', a: 'Il costo dipende dal numero di partecipanti e dal luogo del corso. Si definisce con un preventivo gratuito: basta scrivere il numero di persone, la sede e il periodo.' },
   { q: 'Chi deve avere un defibrillatore?', a: 'Le società sportive hanno obblighi specifici sul defibrillatore e sulle persone formate a usarlo. Per aziende e altre attività dipende dal tipo di struttura: lo verifichiamo insieme, senza impegno.' },
   { q: 'Fate formazione sia in azienda sia in aula?', a: 'Sì, dove serve: nella tua sede o in aula, secondo il numero di persone e il tipo di corso.' },
-  { q: 'Che differenza c’è tra RSPP e DVR?', a: 'Il DVR è il documento che valuta i rischi dell’attività. L’RSPP è la persona che coordina il servizio di prevenzione e protezione e segue l’azienda nel tempo.' },
+  { q: 'Che differenza c’è tra RSPP e DVR?', a: 'Il DVR è il documento che valuta i rischi dell’attività. L’RSPP è la persona che tiene in ordine la sicurezza e segue l’azienda nel tempo.' },
   { q: 'Posso chiedere un preventivo senza impegno?', a: 'Sì. Scrivi a consulting.santarelli@gmail.com o chiama il 388 126 0689: ti rispondiamo con una proposta chiara e il tempo necessario.' },
 ];
 
@@ -366,7 +366,7 @@ const CHECKLIST = [
 const AUTOCHECK = [
   { q: 'Hai nominato un RSPP con incarico formalizzato?', area: 'RSPP' },
   { q: 'Il DVR è aggiornato all’attività attuale?', area: 'DVR' },
-  { q: 'La formazione dei lavoratori (81/08) è in regola?', area: 'Formazione' },
+  { q: 'A che punto è la formazione dei lavoratori (81/08)?', area: 'Formazione' },
   { q: 'Hai valutato il rischio incendio e il piano di emergenza?', area: 'Antincendio' },
   { q: 'È attiva la sorveglianza sanitaria dove richiesta?', area: 'Medicina del lavoro' },
   { q: 'Tieni monitorate scadenze e aggiornamenti documentali?', area: 'Gestione scadenze' },
