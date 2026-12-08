@@ -22,4 +22,8 @@ jobs:
           node-version: '20'
       - run: npm install --no-audit --no-fund
       - run: node scripts/genera-pagine.js
+      - name: Identità per il commit di pubblicazione
+        run: |
+          git config --global user.name "pubblicazione-automatica"
+          git config --global user.email "pubblicazione@users.noreply.github.com"
       - run: node scripts/deploy.js
