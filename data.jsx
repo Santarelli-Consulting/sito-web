@@ -316,7 +316,7 @@ const CERTIFICAZIONI = {
 
 // ── FAQ generali (Home / Chi siamo) ─────────────────────
 const FAQ_GENERAL = [
-  { q: 'Da dove si parte?', a: 'Da un check preliminare gratuito: un sopralluogo per capire la situazione reale, verificare la conformità e individuare le priorità. Senza impegno.' },
+  { q: 'Da dove si parte?', a: 'Da un check preliminare gratuito: un sopralluogo per capire la situazione reale e individuare le priorità. Senza impegno.' },
   { q: 'Quanto costa un RSPP esterno?', a: 'Dipende da settore, numero di lavoratori e complessità dei rischi. Dopo il sopralluogo forniamo un canone annuo chiaro, senza costi nascosti.' },
   { q: 'Quando serve aggiornare il DVR?', a: 'A ogni modifica significativa dell’attività (nuove lavorazioni, macchinari, sede), dopo infortuni rilevanti o quando cambiano le normative applicabili.' },
   { q: 'In quanto tempo siete operativi?', a: 'In genere entro pochi giorni dalla firma dell’incarico. Concordiamo insieme una tempistica chiara per ogni attività.' },
@@ -330,7 +330,7 @@ const FAQ_GENERAL = [
 // quando le conferma si scrive qui, ad esempio prezzo: 'da 90 € a persona'.
 const SERVIZI_HOME = [
   { id: 'rspp', titolo: 'RSPP esterno', per: 'Imprese che non hanno un responsabile interno', cosa: 'Il responsabile del servizio di prevenzione e protezione affidato a un professionista esterno: sopralluoghi, scadenze e supporto nei controlli.', prezzo: null, formula: 'canone annuo', target: 'sicurezza/rspp-esterno' },
-  { id: 'dvr', titolo: 'DVR – Valutazione dei rischi', per: 'Nuove attività e imprese da aggiornare', cosa: 'Il documento di valutazione dei rischi costruito sulla tua attività reale, non su un modello standard.', prezzo: null, formula: 'una tantum', target: 'sicurezza/dvr' },
+  { id: 'dvr', titolo: 'DVR – Valutazione dei rischi', per: 'Nuove attività e imprese da aggiornare', cosa: 'Il documento di valutazione dei rischi costruito sulla tua attività: lavorazioni, spazi, persone.', prezzo: null, formula: 'una tantum', target: 'sicurezza/dvr' },
   { id: 'formazione', titolo: 'Formazione dei lavoratori', per: 'Chi assume o deve aggiornare il personale', cosa: 'Corsi sulla sicurezza per lavoratori, preposti e dirigenti, con esempi concreti e parte pratica quando prevista.', prezzo: null, formula: 'a persona', target: 'formazione' },
   { id: 'primo-soccorso', titolo: 'Primo soccorso', per: 'Aziende e attività con addetti da formare', cosa: 'Formazione degli addetti al primo soccorso, con prove pratiche.', prezzo: null, formula: 'a persona', target: 'formazione' },
   { id: 'blsd', titolo: 'BLSD e defibrillatore', per: 'Società sportive, palestre, aziende, enti', cosa: 'Corso di rianimazione e uso del defibrillatore semiautomatico, teorico e pratico.', prezzo: null, formula: 'a persona', target: 'formazione/blsd' },
@@ -340,11 +340,11 @@ const SERVIZI_HOME = [
 
 // Domande che le persone (e le AI) fanno davvero. Nessuna cifra: i prezzi li decide Sara.
 const FAQ_SERVIZI = [
-  { q: 'Cosa deve fare una nuova attività per la sicurezza sul lavoro?', a: 'Chi ha dipendenti deve valutare i rischi (DVR), formare i lavoratori, designare e formare gli addetti a primo soccorso e antincendio e, se serve, nominare il medico competente. Con il check obblighi gratuito vedi in due minuti cosa riguarda la tua attività.' },
+  { q: 'Cosa deve fare una nuova attività per la sicurezza sul lavoro?', a: 'Di solito servono tre cose: il DVR, la formazione dei lavoratori e gli addetti al primo soccorso e antincendio. Con il check obblighi gratuito vedi in due minuti cosa riguarda la tua attività.' },
   { q: 'Quanto costa un corso BLSD?', a: 'Il costo dipende dal numero di partecipanti e dal luogo del corso. Si definisce con un preventivo gratuito: basta scrivere il numero di persone, la sede e il periodo.' },
   { q: 'Chi deve avere un defibrillatore?', a: 'Le società sportive hanno obblighi specifici sul defibrillatore e sulle persone formate a usarlo. Per aziende e altre attività dipende dal tipo di struttura: lo verifichiamo insieme, senza impegno.' },
   { q: 'Fate formazione sia in azienda sia in aula?', a: 'Sì, dove serve: nella tua sede o in aula, secondo il numero di persone e il tipo di corso.' },
-  { q: 'Che differenza c’è tra RSPP e DVR?', a: 'Il DVR è il documento che valuta i rischi dell’attività. L’RSPP è la persona che coordina il servizio di prevenzione e protezione e segue l’azienda nel tempo.' },
+  { q: 'Che differenza c’è tra RSPP e DVR?', a: 'Il DVR è il documento che valuta i rischi dell’attività. L’RSPP è la persona che tiene in ordine la sicurezza e segue l’azienda nel tempo.' },
   { q: 'Posso chiedere un preventivo senza impegno?', a: 'Sì. Scrivi a consulting.santarelli@gmail.com o chiama il 388 126 0689: ti rispondiamo con una proposta chiara e il tempo necessario.' },
 ];
 
