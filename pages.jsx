@@ -23,7 +23,7 @@ function HomePage({ onNav }) {
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" style={{ fontSize: 16, padding: '15px 28px' }} onClick={() => onNav('contatti')}>Richiedi un check preliminare <I.arrow width="17" height="17" className="arrow" /></button>
-            <button className="btn btn-outline-light" style={{ fontSize: 16, padding: '15px 28px' }} onClick={() => scrollToAnchor('servizi')}>Vedi i servizi e i prezzi indicativi</button>
+            <button className="btn btn-outline-light" style={{ fontSize: 16, padding: '15px 28px' }} onClick={() => scrollToAnchor('servizi')}>Vedi i servizi</button>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px 36px', marginTop: 52, paddingTop: 36, borderTop: '1px solid rgba(255,255,255,.22)' }}>
             {HOME.stats.map((s, i) => (
@@ -79,7 +79,7 @@ function HomePage({ onNav }) {
       {/* SERVIZI E PREZZI INDICATIVI — tutto in home, nessuna pagina per servizio */}
       <section className="section" id="servizi">
         <div className="container">
-          <SectionTitle eyebrow="Servizi" title="Cosa facciamo e quanto costa, in modo indicativo." intro="Il prezzo preciso dipende da attività, numero di persone e sede. Dopo una telefonata gratuita ricevi un preventivo chiaro, senza costi nascosti." />
+          <SectionTitle eyebrow="Servizi" title="Cosa facciamo e come si richiede un preventivo." intro="Il prezzo preciso dipende da attività, numero di persone e sede. Scrivi il numero di persone, la sede e il periodo: ricevi un preventivo chiaro, senza costi nascosti." />
           <div className="grid grid-3">
             {SERVIZI_HOME.map((v) => (
               <article key={v.id} id={v.id} className="card reveal" style={{ gap: 10 }}>
