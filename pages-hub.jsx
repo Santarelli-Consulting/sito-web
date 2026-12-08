@@ -425,7 +425,7 @@ function CertificazioniPage({ onNav }) {
   useReveal();
   return (
     <div className="page">
-      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/chi-siamo.jpg)' }}>
+      <section className="hero-photo hero-photo-sub" style={{ '--photo': 'url(/assets/certificazioni.webp)' }}>
         <div className="container">
           <div className="hero-text-col">
             <div className="eyebrow">Certificazioni</div>
